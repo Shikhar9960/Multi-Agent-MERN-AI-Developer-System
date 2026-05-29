@@ -1,0 +1,10 @@
+langchain
+langchain-groq
+python-dotenv
+rich
+
+
+# pip install langchain==0.2.3
+# pip install langchain-groq==0.1.5
+# pip install python-dotenv
+# pip install rich

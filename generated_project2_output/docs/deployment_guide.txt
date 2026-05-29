@@ -1,0 +1,123 @@
+Deployment Guide for MERN Todo App
+=====================================
+
+### Overview
+
+This guide provides a step-by-step process for deploying a MERN (MongoDB, Express.js, React.js, Node.js) Todo App to Vercel (frontend) and Render (backend). We will also cover environment variable management and production setup.
+
+### Prerequisites
+
+* Create a Vercel account and a Render account.
+* Install the Vercel CLI and Render CLI using npm or yarn.
+* Create a MongoDB Atlas cluster and a database for the Todo App.
+* Create a GitHub repository for the Todo App code.
+
+### Frontend Deployment (Vercel)
+
+#### Step 1: Create a new Vercel project
+
+1. Log in to your Vercel account and click on the "New Project" button.
+2. Select "Create a new project" and choose "React" as the framework.
+3. Enter a name for your project and click "Create Project".
+
+#### Step 2: Link your GitHub repository
+
+1. Click on the "Git" tab in your Vercel project settings.
+2. Click on the "Link a repository" button and select GitHub.
+3. Authenticate with your GitHub account and select the repository for your Todo App code.
+4. Click "Link Repository" to link your repository to Vercel.
+
+#### Step 3: Configure Vercel settings
+
+1. In your Vercel project settings, click on the "Build & Development Settings" tab.
+2. Set the "Build Command" to `npm run build` or `yarn build`, depending on your package manager.
+3. Set the "Output Directory" to `build`.
+4. Click "Save" to save your changes.
+
+#### Step 4: Deploy your frontend
+
+1. In your terminal, navigate to your Todo App frontend code directory.
+2. Run `npm run build` or `yarn build` to build your frontend code.
+3. Run `vercel build` to deploy your frontend code to Vercel.
+4. Once the deployment is complete, you can access your frontend at the URL provided by Vercel.
+
+### Backend Deployment (Render)
+
+#### Step 1: Create a new Render service
+
+1. Log in to your Render account and click on the "New Service" button.
+2. Select "Node.js" as the service type.
+3. Enter a name for your service and click "Create Service".
+
+#### Step 2: Link your GitHub repository
+
+1. Click on the "Git" tab in your Render service settings.
+2. Click on the "Link a repository" button and select GitHub.
+3. Authenticate with your GitHub account and select the repository for your Todo App code.
+4. Click "Link Repository" to link your repository to Render.
+
+#### Step 3: Configure Render settings
+
+1. In your Render service settings, click on the "Environment" tab.
+2. Set the "NODE_ENV" environment variable to "production".
+3. Set the "MONGODB_URI" environment variable to your MongoDB Atlas connection string.
+4. Click "Save" to save your changes.
+
+#### Step 4: Deploy your backend
+
+1. In your terminal, navigate to your Todo App backend code directory.
+2. Run `npm run build` or `yarn build` to build your backend code.
+3. Run `render deploy` to deploy your backend code to Render.
+4. Once the deployment is complete, you can access your backend at the URL provided by Render.
+
+### Environment Variables
+
+* `NODE_ENV`: Set to "production" to enable production mode.
+* `MONGODB_URI`: Set to your MongoDB Atlas connection string.
+* `JWT_SECRET`: Set to a secret key for JSON Web Token encryption.
+* `PORT`: Set to the port number for your backend service.
+
+### Production Setup
+
+* Set up a domain name for your frontend and backend services.
+* Configure SSL/TLS encryption for your services using a certificate authority like Let's Encrypt.
+* Set up monitoring and logging for your services using tools like New Relic or Loggly.
+* Configure automatic deployment from your GitHub repository to Vercel and Render.
+
+Example `render.yaml` file:
+```yml
+services:
+  - type: web
+    name: todo-app-backend
+    env:
+      NODE_ENV: production
+      MONGODB_URI: mongodb+srv://username:password@cluster-name.mongodb.net/
+      JWT_SECRET: secret-key
+      PORT: 3000
+    build:
+      command: npm run build
+      docker:
+        - dockerfile: Dockerfile
+    routes:
+      - path: /api/*
+        destination: todo-app-backend
+```
+Example `vercel.json` file:
+```json
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "index.html",
+      "use": "@vercel/static-build"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/*",
+      "dest": "https://todo-app-backend.render.com/api"
+    }
+  ]
+}
+```
+Note: This is a high-level overview of the deployment process, and you may need to modify the configuration files and settings to fit your specific use case.

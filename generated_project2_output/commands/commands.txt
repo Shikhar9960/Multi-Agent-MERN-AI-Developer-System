@@ -1,0 +1,96 @@
+### MERN Project Setup Commands
+#### Frontend Setup
+```bash
+# Create a new React app
+npx create-react-app todo-app
+
+# Install required dependencies
+npm install @material-ui/core @material-ui/icons react-router-dom redux react-redux
+
+# Install Webpack and Babel for transpilation
+npm install webpack webpack-cli babel-loader @babel/preset-env @babel/preset-react --save-dev
+```
+
+#### Backend Setup
+```bash
+# Create a new Node.js project
+mkdir todo-backend
+cd todo-backend
+npm init -y
+
+# Install required dependencies
+npm install express mongoose passport passport-jwt jsonwebtoken bcrypt
+
+# Install MongoDB
+npm install mongodb
+```
+
+#### NPM Installs
+```bash
+# Install dependencies for frontend
+cd todo-app
+npm install
+
+# Install dependencies for backend
+cd todo-backend
+npm install
+```
+
+#### Run Commands
+```bash
+# Run the frontend development server
+cd todo-app
+npm start
+
+# Run the backend development server
+cd todo-backend
+node server.js
+```
+
+#### MongoDB Connection
+```bash
+# Connect to MongoDB Atlas
+# Replace with your MongoDB Atlas connection string
+mongodb+srv://username:password@cluster-name.mongodb.net/database-name
+
+# Create a new MongoDB database
+# Replace with your MongoDB connection string
+mongo "mongodb://localhost:27017" --username username --password password
+
+# Create a new collection
+use todo-app
+db.createCollection("todos")
+db.createCollection("users")
+```
+
+#### Environment Setup
+```bash
+# Create a new environment file for frontend
+cd todo-app
+touch .env
+
+# Create a new environment file for backend
+cd todo-backend
+touch .env
+
+# Add environment variables to the frontend .env file
+# Replace with your environment variables
+REACT_APP_API_URL=http://localhost:3001
+
+# Add environment variables to the backend .env file
+# Replace with your environment variables
+DB_URL=mongodb+srv://username:password@cluster-name.mongodb.net/database-name
+JWT_SECRET=secret-key
+```
+
+### Example Use Cases
+* Run the frontend development server: `cd todo-app && npm start`
+* Run the backend development server: `cd todo-backend && node server.js`
+* Connect to MongoDB Atlas: `mongo "mongodb://localhost:27017" --username username --password password`
+* Create a new MongoDB database: `use todo-app`
+* Create a new collection: `db.createCollection("todos")`
+
+### Notes
+* Make sure to replace the placeholders with your actual environment variables and MongoDB connection string.
+* This is a basic setup and you may need to add additional dependencies and configurations depending on your project requirements.
+* Make sure to follow best practices for security and authentication in your production environment.
